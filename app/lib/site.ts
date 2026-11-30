@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 const rawSiteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://msh-lawfirm.org";
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://meshari-lawfirm.vercel.app/" ;
 
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, "");
 
@@ -11,10 +11,10 @@ export const SITE_ALTERNATE_NAME =
 
 export const DEFAULT_OG_IMAGE = {
   url: "/og-image.jpg",
-  width: 2528,
-  height: 1684,
-  type: "image/jpg",
-  alt: "شعار مشاري الثبيتي للمحاماة والاستشارات القانونية",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "مشاري الثبيتي للمحاماة والاستشارات القانونية",
 };
 
 export function absoluteUrl(path = "/"): string {
@@ -68,9 +68,9 @@ export function buildPageMetadata({
       images: [
         {
           url: imageUrl,
-          width: image.width ?? 1200,
-          height: image.height ?? 630,
-          type: image.type ?? "image/png",
+          width: image.width ?? DEFAULT_OG_IMAGE.width,
+          height: image.height ?? DEFAULT_OG_IMAGE.height,
+          type: image.type ?? DEFAULT_OG_IMAGE.type,
           alt: image.alt,
         },
       ],
