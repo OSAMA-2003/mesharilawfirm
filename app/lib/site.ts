@@ -1,0 +1,92 @@
+import type { Metadata } from "next";
+
+const rawSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://msh-lawfirm.org";
+
+export const SITE_URL = rawSiteUrl.replace(/\/+$/, "");
+
+export const SITE_NAME = "مشاري الثبيتي للمحاماة والاستشارات القانونية";
+export const SITE_ALTERNATE_NAME =
+  "Mshari Al-Thubaiti Law Firm & Legal Consultations";
+
+export const DEFAULT_OG_IMAGE = {
+  url: "/hero.jpg",
+  width: 1200,
+  height: 630,
+  alt: "مكتب مشاري الثبيتي للمحاماة والاستشارات القانونية في المملكة العربية السعودية",
+};
+
+export function absoluteUrl(path = "/"): string {
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return normalized === "/" ? SITE_URL : `${SITE_URL}${normalized}`;
+}
+
+interface PageMetadataOptions {
+  title: string;
+  absoluteTitle?: boolean;
+  description: string;
+  path: string;
+  keywords?: string[];
+  image?: {
+    url: string;
+    alt: string;
+    width?: number;
+    height?: number;
+  };
+}
+
+export function buildPageMetadata({
+  title,
+  absoluteTitle = false,
+  description,
+  path,
+  keywords,
+  image = DEFAULT_OG_IMAGE,
+}: PageMetadataOptions): Metadata {
+  const url = absoluteUrl(path);
+
+  return {
+    title: absoluteTitle ? { absolute: title } : title,
+    description,
+    keywords,
+    alternates: {
+      canonical: url,
+      languages: {
+        "ar-SA": url,
+      },
+    },
+    openGraph: {
+      type: "website",
+      locale: "ar_SA",
+      url,
+      siteName: SITE_NAME,
+      title,
+      description,
+      images: [
+        {
+          url: image.url,
+          width: image.width ?? 1200,
+          height: image.height ?? 630,
+          alt: image.alt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image.url],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-snippet": -1,
+        "max-image-preview": "large",
+        "max-video-preview": -1,
+      },
+    },
+  };
+}
