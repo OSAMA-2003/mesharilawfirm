@@ -20,12 +20,6 @@ export const metadata: Metadata = buildPageMetadata({
     "من نحن مكتب مشاري الثبيتي",
     "محامي جدة والرياض",
   ],
-  image: {
-    url: "/about.png",
-    width: 1000,
-    height: 1250,
-    alt: "المحامي والمستشار القانوني مشاري عبدالرحمن مطر الثبيتي",
-  },
 });
 
 export default function AboutPage() {

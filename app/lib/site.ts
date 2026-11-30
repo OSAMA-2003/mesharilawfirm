@@ -10,10 +10,11 @@ export const SITE_ALTERNATE_NAME =
   "Mshari Al-Thubaiti Law Firm & Legal Consultations";
 
 export const DEFAULT_OG_IMAGE = {
-  url: "/hero.jpg",
-  width: 1200,
-  height: 630,
-  alt: "مكتب مشاري الثبيتي للمحاماة والاستشارات القانونية في المملكة العربية السعودية",
+  url: "/og-image.jpg",
+  width: 2528,
+  height: 1684,
+  type: "image/jpg",
+  alt: "شعار مشاري الثبيتي للمحاماة والاستشارات القانونية",
 };
 
 export function absoluteUrl(path = "/"): string {
@@ -32,6 +33,7 @@ interface PageMetadataOptions {
     alt: string;
     width?: number;
     height?: number;
+    type?: string;
   };
 }
 
@@ -44,6 +46,7 @@ export function buildPageMetadata({
   image = DEFAULT_OG_IMAGE,
 }: PageMetadataOptions): Metadata {
   const url = absoluteUrl(path);
+  const imageUrl = absoluteUrl(image.url);
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -64,9 +67,10 @@ export function buildPageMetadata({
       description,
       images: [
         {
-          url: image.url,
+          url: imageUrl,
           width: image.width ?? 1200,
           height: image.height ?? 630,
+          type: image.type ?? "image/png",
           alt: image.alt,
         },
       ],
@@ -75,7 +79,12 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [image.url],
+      images: [
+        {
+          url: imageUrl,
+          alt: image.alt,
+        },
+      ],
     },
     robots: {
       index: true,

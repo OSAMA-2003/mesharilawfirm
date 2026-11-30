@@ -2,11 +2,14 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
 import Script from "next/script";
 import { ConsultationProvider } from "@/app/components/ConsultationContext";
+import { MotionProvider } from "@/app/components/MotionPrimitives";
+import { ScrollToTop } from "@/app/components/ScrollToTop";
 import {
-  MotionProvider,
-  ScrollProgressBar,
-} from "@/app/components/MotionPrimitives";
-import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/app/lib/site";
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+} from "@/app/lib/site";
 import "./globals.css";
 
 const ibmPlexArabic = IBM_Plex_Sans_Arabic({
@@ -43,11 +46,21 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ar_SA",
     siteName: SITE_NAME,
-    images: [DEFAULT_OG_IMAGE],
+    images: [
+      {
+        ...DEFAULT_OG_IMAGE,
+        url: absoluteUrl(DEFAULT_OG_IMAGE.url),
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    images: [DEFAULT_OG_IMAGE.url],
+    images: [
+      {
+        url: absoluteUrl(DEFAULT_OG_IMAGE.url),
+        alt: DEFAULT_OG_IMAGE.alt,
+      },
+    ],
   },
   robots: {
     index: true,
@@ -88,7 +101,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="m-0 bg-ivory font-sans leading-[1.8] text-ink antialiased">
         <MotionProvider>
           <ConsultationProvider>
-            <ScrollProgressBar />
+            <ScrollToTop />
             {children}
           </ConsultationProvider>
         </MotionProvider>

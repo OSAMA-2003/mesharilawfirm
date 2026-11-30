@@ -35,7 +35,15 @@ export function HeroSection() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-left max-[860px]:object-[22%_center]"
+          className="hidden object-cover object-left min-[861px]:block"
+        />
+        <Image
+          src="/hero-mobile.png"
+          alt="مكتب مشاري الثبيتي للمحاماة والاستشارات القانونية في المملكة العربية السعودية"
+          fill
+          priority
+          sizes="100vw"
+          className="block object-cover object-center min-[861px]:hidden"
         />
       </motion.div>
 
@@ -79,7 +87,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, ease: LUXURY_EASE, delay: 0.48 }}
-            className="flex flex-wrap gap-[14px]"
+            className="flex flex-wrap gap-[14px] flex-col md:flex-row"
           >
             <motion.a
               href="#contact"
