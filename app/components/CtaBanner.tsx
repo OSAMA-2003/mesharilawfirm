@@ -15,7 +15,7 @@ interface CtaBannerProps {
 
 export function CtaBanner({ ctaHref = "#contact" }: CtaBannerProps) {
   return (
-    <div className="relative overflow-hidden border-y border-gold bg-forest py-[84px] text-center text-white">
+    <div className="relative overflow-hidden border-y border-gold bg-char py-[84px] text-center text-white">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(162,143,66,0.14),transparent_65%)]"
@@ -30,7 +30,7 @@ export function CtaBanner({ ctaHref = "#contact" }: CtaBannerProps) {
         <h2 className="m-0 text-[clamp(1.8rem,4vw,2.8rem)] font-semibold leading-[1.35]">
           هل تحتاج إلى استشارة قانونية؟
         </h2>
-        <p className="mx-auto mt-[14px] mb-[30px] max-w-[46ch] text-[#c9cdbf]">
+        <p className="mx-auto mt-[14px] mb-[30px] max-w-[46ch] text-[#c8c8c2]">
           تواصل معنا لمناقشة طلبك وتحديد الخدمة القانونية المناسبة.
         </p>
         {ctaHref.startsWith("#") ? (

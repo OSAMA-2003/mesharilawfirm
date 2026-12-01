@@ -31,7 +31,7 @@ export function PackagesPageView() {
 
               return (
                 <RevealItem key={pkg.name} hoverLift className="h-full">
-                  <article className="group relative flex h-full flex-col border border-[#e8e6d4] bg-white p-8 text-ink transition-colors duration-300 hover:border-gold hover:shadow-[0_16px_36px_-20px_rgba(20,35,28,0.16)] max-[600px]:p-6">
+                  <article className="group relative flex h-full flex-col border border-[#e8e6d4] bg-white p-8 text-ink transition-colors duration-300 hover:border-gold hover:shadow-[0_16px_36px_-20px_rgba(45,45,45,0.16)] max-[600px]:p-6">
                     <span
                       aria-hidden="true"
                       className="absolute inset-x-0 top-0 h-[2px] origin-right scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100"
@@ -157,7 +157,7 @@ export function PackagesPageView() {
             <div className="overflow-x-auto border border-[#e8e6d4] bg-white">
               <table className="w-full min-w-[720px] border-collapse text-start text-[0.93rem]">
                 <thead>
-                  <tr className="border-b border-gold/40 bg-forest text-white">
+                  <tr className="border-b border-gold/40 bg-char text-white">
                     <th className="px-5 py-4 text-start font-semibold text-gold-l">
                       الباقة
                     </th>

@@ -11,7 +11,7 @@ import { CONTACT_INFO, PACKAGES } from "@/app/data/lawFirm";
 
 export function Footer() {
   return (
-    <footer className="bg-[#0f1b15] pt-16 pb-7 text-[0.92rem] text-[#c9cdbf]">
+    <footer className="bg-char-d pt-16 pb-7 text-[0.92rem] text-[#c8c8c2]">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

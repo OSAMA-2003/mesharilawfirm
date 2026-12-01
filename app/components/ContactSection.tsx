@@ -125,7 +125,7 @@ export function ContactSection({ hideHeading = false }: ContactSectionProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT_ONCE}
           transition={{ duration: 0.7, ease: LUXURY_EASE, delay: 0.12 }}
-          className="grid gap-4 border border-[#e8e6d4] bg-white p-[34px] shadow-[0_18px_40px_-28px_rgba(20,35,28,0.16)] max-[600px]:px-5 max-[600px]:py-6 min-[861px]:col-start-2 min-[861px]:row-start-1 min-[861px]:row-span-2 min-[861px]:content-start"
+          className="grid gap-4 border border-[#e8e6d4] bg-white p-[34px] shadow-[0_18px_40px_-28px_rgba(45,45,45,0.16)] max-[600px]:px-5 max-[600px]:py-6 min-[861px]:col-start-2 min-[861px]:row-start-1 min-[861px]:row-span-2 min-[861px]:content-start"
         >
           <h3 className="m-0 text-[1.3rem] font-semibold leading-[1.35]">
             طلب استشارة قانونية

@@ -20,7 +20,7 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-forest pt-[120px] pb-[90px] text-white"
+      className="relative flex min-h-[100svh] items-center overflow-hidden bg-char pt-[120px] pb-[90px] text-white"
     >
       <motion.div
         style={{ y: bgY, scale: bgScale }}
@@ -49,7 +49,7 @@ export function HeroSection() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(270deg,rgba(14,26,20,0.78)_0%,rgba(14,26,20,0.55)_45%,rgba(14,26,20,0.05)_80%)] max-[860px]:bg-[linear-gradient(0deg,rgba(14,26,20,0.9)_0%,rgba(14,26,20,0.62)_60%,rgba(14,26,20,0.35)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(270deg,rgba(24,24,24,0.82)_0%,rgba(24,24,24,0.58)_45%,rgba(24,24,24,0.08)_80%)] max-[860px]:bg-[linear-gradient(0deg,rgba(24,24,24,0.9)_0%,rgba(24,24,24,0.62)_60%,rgba(24,24,24,0.35)_100%)]"
       />
 
       <motion.div
@@ -77,7 +77,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, ease: LUXURY_EASE, delay: 0.34 }}
-            className="mt-[22px] mb-[34px] max-w-[46ch] text-[1.15rem] text-[#e6e4d2]"
+            className="mt-[22px] mb-[34px] max-w-[46ch] text-[1.15rem] text-[#ecebe2]"
           >
             نقدم حلولاً قانونية متخصصة، ونرافق عملاءنا بخبرة ومهنية في مختلف
             المجالات القانونية.

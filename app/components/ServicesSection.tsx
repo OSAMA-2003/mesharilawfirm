@@ -31,7 +31,7 @@ export function ServicesSection({
         <RevealGrid className="grid grid-cols-3 gap-5 max-[1020px]:grid-cols-2 max-[600px]:grid-cols-1">
           {SERVICES.map((service) => (
             <RevealItem key={service.title} hoverLift className="h-full">
-              <article className="group relative flex h-full flex-col gap-[10px] overflow-hidden border border-[#e8e6d4] bg-white px-[26px] py-[30px] transition-colors duration-300 hover:border-gold hover:shadow-[0_14px_34px_-18px_rgba(20,35,28,0.18)]">
+              <article className="group relative flex h-full flex-col gap-[10px] overflow-hidden border border-[#e8e6d4] bg-white px-[26px] py-[30px] transition-colors duration-300 hover:border-gold hover:shadow-[0_14px_34px_-18px_rgba(45,45,45,0.18)]">
                 <span
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-[2px] origin-right scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100"

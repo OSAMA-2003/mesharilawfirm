@@ -53,21 +53,21 @@ export function PackagesSection({
   return (
     <section
       id="packages"
-      className="relative bg-forest py-24 text-white max-[860px]:py-[68px]"
+      className="relative bg-char py-24 text-white max-[860px]:py-[68px]"
     >
       <div className="mx-auto w-[min(1160px,calc(100%-40px))]">
         {!hideHeading && (
           <SectionHeadingReveal
             title="الباقات القانونية"
             lead="أربع باقات مرتبة بحسب مرحلة احتياجك، من الرأي القانوني حتى التمثيل الكامل. تُحدد التفاصيل والتكلفة بالاتفاق مع المكتب."
-            leadClassName="text-[#c9cdbf]"
+            leadClassName="text-[#c8c8c2]"
           />
         )}
 
         <RevealGrid className="grid grid-cols-4 gap-5 max-[1020px]:grid-cols-2 max-[600px]:grid-cols-1">
           {PACKAGES.map((pkg) => (
             <RevealItem key={pkg.name} hoverLift className="h-full">
-              <article className="group relative flex h-full flex-col gap-[14px] overflow-hidden border border-[rgba(162,143,66,0.28)] bg-forest2 px-[26px] py-8 transition-colors duration-300 hover:border-gold hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.55)]">
+              <article className="group relative flex h-full flex-col gap-[14px] overflow-hidden border border-[rgba(162,143,66,0.28)] bg-char2 px-[26px] py-8 transition-colors duration-300 hover:border-gold hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.55)]">
                 <span
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-[2px] origin-right scale-x-0 bg-gold-l transition-transform duration-300 group-hover:scale-x-100"
@@ -79,10 +79,10 @@ export function PackagesSection({
                 <h3 className="m-0 text-[1.4rem] font-semibold leading-[1.35] text-white">
                   {pkg.name}
                 </h3>
-                <p className="m-0 text-[0.93rem] text-[#c9cdbf]">
+                <p className="m-0 text-[0.93rem] text-[#c8c8c2]">
                   {pkg.description}
                 </p>
-                <ul className="my-[6px] mb-[10px] grid list-none gap-2 p-0 text-[0.92rem] text-[#e6e4d2]">
+                <ul className="my-[6px] mb-[10px] grid list-none gap-2 p-0 text-[0.92rem] text-[#ecebe2]">
                   {(showAllItems ? pkg.items : pkg.items.slice(0, 3)).map(
                     (item) => (
                       <li
@@ -99,7 +99,7 @@ export function PackagesSection({
                     <p className="mt-0 mb-2 text-[0.84rem] font-medium text-gold-l">
                       اختيار إحدى الخدمات التالية:
                     </p>
-                    <ul className="m-0 grid list-none gap-2 p-0 text-[0.88rem] text-[#e6e4d2]">
+                    <ul className="m-0 grid list-none gap-2 p-0 text-[0.88rem] text-[#ecebe2]">
                       {pkg.subItems.map((sub) => (
                         <li
                           key={sub}
@@ -161,7 +161,7 @@ export function PackagesSection({
                 setActivePackage(null);
               }
             }}
-            className="fixed inset-0 z-[70] grid place-items-center bg-[#0a120e]/75 p-[14px] backdrop-blur-[4px]"
+            className="fixed inset-0 z-[70] grid place-items-center bg-[#181818]/75 p-[14px] backdrop-blur-[4px]"
           >
             <motion.div
               initial={{ opacity: 0, y: 24, scale: 0.96 }}
@@ -170,7 +170,7 @@ export function PackagesSection({
               transition={{ duration: 0.35, ease: LUXURY_EASE }}
               className="max-h-[88vh] w-[min(640px,100%)] overflow-hidden border border-gold bg-ivory text-ink shadow-2xl"
             >
-              <div className="flex items-start justify-between gap-[14px] bg-forest px-[30px] py-[26px] text-white">
+              <div className="flex items-start justify-between gap-[14px] bg-char px-[30px] py-[26px] text-white">
                 <div>
                   <h3
                     id="dialog-title"
@@ -178,7 +178,7 @@ export function PackagesSection({
                   >
                     {activePackage.name}
                   </h3>
-                  <p className="mt-1 mb-0 text-[0.92rem] text-[#c9cdbf]">
+                  <p className="mt-1 mb-0 text-[0.92rem] text-[#c8c8c2]">
                     {activePackage.description}
                   </p>
                 </div>

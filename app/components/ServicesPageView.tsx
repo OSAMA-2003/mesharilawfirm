@@ -90,7 +90,7 @@ export function ServicesPageView() {
                     exit={{ opacity: 0, scale: 0.97 }}
                     transition={{ duration: 0.4, ease: LUXURY_EASE }}
                     whileHover={{ y: -4 }}
-                    className="group relative flex flex-col border border-[#e8e6d4] bg-white p-8 transition-colors duration-300 hover:border-gold hover:shadow-[0_16px_36px_-20px_rgba(20,35,28,0.18)] max-[600px]:p-6"
+                    className="group relative flex flex-col border border-[#e8e6d4] bg-white p-8 transition-colors duration-300 hover:border-gold hover:shadow-[0_16px_36px_-20px_rgba(45,45,45,0.18)] max-[600px]:p-6"
                   >
                     <span
                       aria-hidden="true"

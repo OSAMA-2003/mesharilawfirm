@@ -4,13 +4,13 @@
   --color-gold: #a28f42;
   --color-gold-l: #c9b96e;
   --color-gold-d: #7d6d2e;
-  --color-forest: #14231c;
-  --color-forest2: #1c3027;
   --color-char: #2d2d2d;
+  --color-char2: #363636;
+  --color-char-d: #212121;
   --color-ivory: #fefef6;
   --color-ivory2: #f6f5ea;
-  --color-ink: #25282a;
-  --color-mute: #5d625f;
+  --color-ink: #2d2d2d;
+  --color-mute: #616462;
   --color-line: rgba(162, 143, 66, 0.35);
 
   --font-sans: var(--font-arabic), var(--font-inter), system-ui, sans-serif;

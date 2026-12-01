@@ -109,7 +109,7 @@ export function ContactPageView() {
           <RevealBlock className="min-[861px]:col-start-1 min-[861px]:row-start-1 min-[861px]:row-span-2">
             <form
               onSubmit={handleSubmit}
-              className="grid gap-5 border border-[#e8e6d4] bg-white p-9 shadow-[0_18px_40px_-28px_rgba(20,35,28,0.16)] max-[600px]:px-5 max-[600px]:py-6"
+              className="grid gap-5 border border-[#e8e6d4] bg-white p-9 shadow-[0_18px_40px_-28px_rgba(45,45,45,0.16)] max-[600px]:px-5 max-[600px]:py-6"
             >
               <div className="border-s-[3px] border-gold ps-4">
                 <h2 className="m-0 text-[1.45rem] font-semibold leading-[1.35]">
@@ -225,12 +225,12 @@ export function ContactPageView() {
             </form>
           </RevealBlock>
 
-          {/* What Happens Next (Dark Forest Sidebar Card) */}
+          {/* What Happens Next (Dark Charcoal Sidebar Card) */}
           <RevealBlock
             delay={0.08}
             className="min-[861px]:col-start-2 min-[861px]:row-start-1"
           >
-            <div className="border border-gold/40 bg-forest p-7 text-white">
+            <div className="border border-gold/40 bg-char p-7 text-white">
               <h3 className="mt-0 mb-5 border-s-[3px] border-gold ps-3 text-[1.15rem] font-semibold">
                 كيف نعمل
               </h3>
@@ -244,7 +244,7 @@ export function ContactPageView() {
                       <b className="block text-[0.95rem] font-semibold text-white">
                         {step.title}
                       </b>
-                      <span className="text-[0.86rem] text-[#c9cdbf]">
+                      <span className="text-[0.86rem] text-[#c8c8c2]">
                         {step.description}
                       </span>
                     </div>

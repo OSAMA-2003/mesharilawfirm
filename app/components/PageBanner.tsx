@@ -17,7 +17,7 @@ interface PageBannerProps {
 
 export function PageBanner({ title, lead, breadcrumbs }: PageBannerProps) {
   return (
-    <section className="relative overflow-hidden border-b border-gold/40 bg-forest pt-[136px] pb-[72px] text-white max-[860px]:pt-[116px] max-[860px]:pb-[54px]">
+    <section className="relative overflow-hidden border-b border-gold/40 bg-char pt-[136px] pb-[72px] text-white max-[860px]:pt-[116px] max-[860px]:pb-[54px]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(162,143,66,0.14),transparent_60%)]"
@@ -28,7 +28,7 @@ export function PageBanner({ title, lead, breadcrumbs }: PageBannerProps) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: LUXURY_EASE }}
-          className="mb-5 flex flex-wrap items-center gap-2 text-[0.88rem] text-[#c9cdbf]"
+          className="mb-5 flex flex-wrap items-center gap-2 text-[0.88rem] text-[#c8c8c2]"
         >
           {breadcrumbs.map((item, idx) => (
             <span key={item.label} className="inline-flex items-center gap-2">
@@ -72,7 +72,7 @@ export function PageBanner({ title, lead, breadcrumbs }: PageBannerProps) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, ease: LUXURY_EASE, delay: 0.24 }}
-            className="mt-4 mb-0 max-w-[56ch] text-[1.05rem] text-[#c9cdbf]"
+            className="mt-4 mb-0 max-w-[56ch] text-[1.05rem] text-[#c8c8c2]"
           >
             {lead}
           </motion.p>

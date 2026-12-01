@@ -120,15 +120,15 @@ export function ServiceDetailView({
             </RevealBlock>
           </div>
 
-          {/* Sticky Dark Forest Package Scope Sidebar */}
+          {/* Sticky Dark Charcoal Package Scope Sidebar */}
           <RevealBlock delay={0.1} className="min-[861px]:sticky min-[861px]:top-24">
-            <div className="border border-gold/40 bg-forest p-9 text-white max-[600px]:p-6">
+            <div className="border border-gold/40 bg-char p-9 text-white max-[600px]:p-6">
               <div className="flex items-center justify-between gap-4">
                 <Icon
                   name={relatedPackage.icon}
                   className="h-[44px] w-[44px] text-gold-l"
                 />
-                <span className="border border-gold/45 bg-forest2 px-3 py-1 text-[0.8rem] text-gold-l">
+                <span className="border border-gold/45 bg-char2 px-3 py-1 text-[0.8rem] text-gold-l">
                   الباقة المرتبطة
                 </span>
               </div>
@@ -136,14 +136,14 @@ export function ServiceDetailView({
               <h3 className="mt-4 mb-2 text-[1.45rem] font-semibold text-white">
                 {relatedPackage.name}
               </h3>
-              <p className="m-0 text-[0.95rem] text-[#c9cdbf]">
+              <p className="m-0 text-[0.95rem] text-[#c8c8c2]">
                 {relatedPackage.description}
               </p>
 
               <h4 className="mt-6 mb-3 text-[0.98rem] font-semibold text-gold-l">
                 تشمل الباقة
               </h4>
-              <ol className="m-0 grid list-none gap-2.5 p-0 text-[0.93rem] text-[#e6e4d2]">
+              <ol className="m-0 grid list-none gap-2.5 p-0 text-[0.93rem] text-[#ecebe2]">
                 {relatedPackage.items.map((item, idx) => (
                   <li key={item} className="flex items-start gap-3">
                     <span className="mt-0.5 font-inter text-[0.76rem] font-medium text-gold-l">
@@ -155,11 +155,11 @@ export function ServiceDetailView({
               </ol>
 
               {relatedPackage.subItems && (
-                <div className="mt-6 border border-gold/35 bg-forest2 p-4">
+                <div className="mt-6 border border-gold/35 bg-char2 p-4">
                   <h4 className="mt-0 mb-2.5 text-[0.94rem] font-semibold text-gold-l">
                     اختيار إحدى الخدمات التالية
                   </h4>
-                  <ul className="m-0 grid list-none gap-2 p-0 text-[0.9rem] text-[#e6e4d2]">
+                  <ul className="m-0 grid list-none gap-2 p-0 text-[0.9rem] text-[#ecebe2]">
                     {relatedPackage.subItems.map((sub) => (
                       <li
                         key={sub}

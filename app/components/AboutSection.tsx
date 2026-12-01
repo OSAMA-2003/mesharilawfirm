@@ -49,7 +49,7 @@ export function AboutSection({ contactHref = "#contact" }: AboutSectionProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_ONCE}
             transition={{ duration: 0.85, ease: LUXURY_EASE }}
-            className="relative h-full w-full overflow-hidden bg-forest"
+            className="relative h-full w-full overflow-hidden bg-char"
           >
             <motion.div
               style={{ scale: portraitScale }}

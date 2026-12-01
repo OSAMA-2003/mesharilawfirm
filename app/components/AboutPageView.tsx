@@ -24,7 +24,7 @@ export function AboutPageView() {
         <div className="mx-auto grid w-[min(1160px,calc(100%-40px))] grid-cols-[0.85fr_1.15fr] items-stretch gap-12 max-[860px]:grid-cols-1 max-[860px]:gap-10">
           {/* Portrait + Credentials Card */}
           <RevealBlock className="flex flex-col">
-            <div className="relative aspect-[4/5] w-full overflow-hidden border border-gold/40 bg-forest">
+            <div className="relative aspect-[4/5] w-full overflow-hidden border border-gold/40 bg-char">
               <Image
                 src="/about.png"
                 alt="المحامي والمستشار القانوني مشاري عبدالرحمن مطر الثبيتي"
@@ -35,7 +35,7 @@ export function AboutPageView() {
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-forest via-forest/60 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-char via-char/60 to-transparent"
               />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white">
                 <span className="block text-[0.78rem] text-gold-l">
@@ -170,13 +170,13 @@ export function AboutPageView() {
         </div>
       </section>
 
-      {/* Dark Forest Methodology Strip */}
-      <section className="bg-forest py-20 text-white max-[860px]:py-14">
+      {/* Dark Charcoal Methodology Strip */}
+      <section className="bg-char py-20 text-white max-[860px]:py-14">
         <div className="mx-auto w-[min(1160px,calc(100%-40px))]">
           <SectionHeadingReveal
             title="كيف نعمل"
             lead="أربع خطوات واضحة من استلام طلبك حتى بدء تنفيذ الخدمة."
-            leadClassName="text-[#c9cdbf]"
+            leadClassName="text-[#c8c8c2]"
           />
 
           <div className="grid grid-cols-4 gap-5 max-[1020px]:grid-cols-2 max-[600px]:grid-cols-1">
@@ -191,7 +191,7 @@ export function AboutPageView() {
                   delay: index * 0.1,
                   ease: LUXURY_EASE,
                 }}
-                className="border border-gold/30 bg-forest2 p-6"
+                className="border border-gold/30 bg-char2 p-6"
               >
                 <span className="inline-grid h-10 w-10 place-items-center border border-gold font-inter text-[0.95rem] font-medium text-gold-l">
                   0{index + 1}
@@ -199,7 +199,7 @@ export function AboutPageView() {
                 <h3 className="mt-5 mb-2 text-[1.08rem] font-semibold text-white">
                   {step.title}
                 </h3>
-                <p className="m-0 text-[0.92rem] text-[#c9cdbf]">
+                <p className="m-0 text-[0.92rem] text-[#c8c8c2]">
                   {step.description}
                 </p>
               </motion.div>

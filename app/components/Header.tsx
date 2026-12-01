@@ -34,7 +34,7 @@ export function Header() {
       transition={{ duration: 0.7, ease: LUXURY_EASE }}
       className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top,0px)] transition-colors duration-300 ${
         solid || menuOpen
-          ? "bg-forest/96 shadow-[0_1px_0_var(--color-line)] backdrop-blur-[8px]"
+          ? "bg-char/96 shadow-[0_1px_0_var(--color-line)] backdrop-blur-[8px]"
           : ""
       }`}
     >
@@ -79,7 +79,7 @@ export function Header() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={`group relative py-1 text-[0.95rem] transition-colors duration-200 hover:text-gold-l ${
-                  active ? "text-gold-l" : "text-[#e9e7d6]"
+                  active ? "text-gold-l" : "text-[#ecebe2]"
                 }`}
               >
                 {link.label}
@@ -138,7 +138,7 @@ export function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: LUXURY_EASE }}
-            className="hidden overflow-hidden border-b border-gold bg-forest px-5 max-[860px]:block"
+            className="hidden overflow-hidden border-b border-gold bg-char px-5 max-[860px]:block"
           >
             <div className="flex flex-col items-stretch pt-2 pb-[22px]">
               {NAV_LINKS.map((link, index) => {
@@ -159,7 +159,7 @@ export function Header() {
                       aria-current={active ? "page" : undefined}
                       onClick={() => setMenuOpen(false)}
                       className={`block border-b border-white/[0.08] py-[14px] text-[0.95rem] transition-colors duration-200 hover:text-gold-l ${
-                        active ? "text-gold-l" : "text-[#e9e7d6]"
+                        active ? "text-gold-l" : "text-[#ecebe2]"
                       }`}
                     >
                       {link.label}
