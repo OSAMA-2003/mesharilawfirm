@@ -10,6 +10,7 @@ import {
   SectionHeadingReveal,
   VIEWPORT_ONCE,
 } from "@/app/components/MotionPrimitives";
+import { ABOUT_CONTENT } from "@/app/data/lawFirm";
 
 const MotionLink = motion.create(Link);
 
@@ -79,23 +80,14 @@ export function AboutSection({ contactHref = "#contact" }: AboutSectionProps) {
           />
 
           <RevealBlock delay={0.1}>
-            <p className="text-mute">
-              نؤمن بأن العمل القانوني لا يقتصر على تقديم الحلول، بل يبدأ بفهم
-              احتياجات العميل، ودراسة تفاصيل موقفه بعناية، والعمل على اتخاذ
-              الإجراءات القانونية المناسبة وفق الأنظمة المعمول بها في المملكة
-              العربية السعودية.
-            </p>
-            <p className="mt-4 text-mute">
-              يقدم الأستاذ مشاري الثبيتي خدمات المحاماة والاستشارات القانونية، من
-              خلال نهج قائم على المهنية، والوضوح، والاهتمام بالتفاصيل، مع الحرص
-              على بناء علاقة قائمة على الثقة، وحفظ حقوق العملاء، ومتابعة شؤونهم
-              القانونية بما يتطلبه كل موقف.
-            </p>
-            <p className="mt-4 text-mute">
-              نسعى إلى تقديم خدمات قانونية مدروسة تساعد عملاءنا على فهم مراكزهم
-              القانونية، واتخاذ قرارات أكثر وضوحًا، والتعامل مع مختلف الإجراءات
-              بثقة واطمئنان.
-            </p>
+            {ABOUT_CONTENT.paragraphs.map((paragraph, index) => (
+              <p
+                key={paragraph}
+                className={`${index > 0 ? "mt-4 " : ""}text-mute`}
+              >
+                {paragraph}
+              </p>
+            ))}
           </RevealBlock>
 
           <RevealBlock delay={0.18}>
@@ -108,39 +100,56 @@ export function AboutSection({ contactHref = "#contact" }: AboutSectionProps) {
                 <span className="block text-[0.78rem] text-mute">
                   المحامي والمستشار القانوني
                 </span>
-                <b className="font-medium">مشاري عبدالرحمن مطر الثبيتي</b>
+                <b className="font-medium">{ABOUT_CONTENT.founder.name}</b>
+              </div>
+              <div>
+                <span className="block text-[0.78rem] text-mute">
+                  الخبرة المهنية
+                </span>
+                <b className="font-medium">{ABOUT_CONTENT.founder.experience}</b>
               </div>
               <div>
                 <span className="block text-[0.78rem] text-mute">
                   رقم الترخيص
                 </span>
                 <b className="inline-block font-medium [direction:ltr] [unicode-bidi:embed]">
-                  40178
+                  {ABOUT_CONTENT.founder.license}
                 </b>
               </div>
             </div>
 
-            {contactHref.startsWith("#") ? (
-              <motion.a
-                href={contactHref}
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.2, ease: LUXURY_EASE }}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-gold bg-transparent px-[26px] py-[13px] text-base font-medium text-gold-d transition-colors duration-250 hover:bg-gold hover:text-white"
-              >
-                تواصل مع المكتب
-              </motion.a>
-            ) : (
+            <div className="flex flex-wrap gap-3">
+              {contactHref.startsWith("#") ? (
+                <motion.a
+                  href={contactHref}
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.2, ease: LUXURY_EASE }}
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-gold bg-transparent px-[26px] py-[13px] text-base font-medium text-gold-d transition-colors duration-250 hover:bg-gold hover:text-white"
+                >
+                  تواصل مع المكتب
+                </motion.a>
+              ) : (
+                <MotionLink
+                  href={contactHref}
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.2, ease: LUXURY_EASE }}
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-gold bg-transparent px-[26px] py-[13px] text-base font-medium text-gold-d transition-colors duration-250 hover:bg-gold hover:text-white"
+                >
+                  تواصل مع المكتب
+                </MotionLink>
+              )}
               <MotionLink
-                href={contactHref}
+                href="/team"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.2, ease: LUXURY_EASE }}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-gold bg-transparent px-[26px] py-[13px] text-base font-medium text-gold-d transition-colors duration-250 hover:bg-gold hover:text-white"
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[#d9d6bf] bg-white px-[22px] py-[13px] text-base font-medium text-ink transition-colors duration-250 hover:border-gold hover:text-gold-d"
               >
-                تواصل مع المكتب
+                فريق العمل
               </MotionLink>
-            )}
+            </div>
           </RevealBlock>
         </div>
       </div>

@@ -74,10 +74,20 @@ export function ServicesSection({
           ))}
         </RevealGrid>
 
-        <p className="mt-[22px] mb-0 text-[0.8rem] text-mute">
-          * نصوص الخدمات قابلة للتعديل، وتُستكمل بمجالات الممارسة المعتمدة لدى
-          المكتب.
-        </p>
+        <div className="mt-[22px] flex flex-wrap items-center justify-between gap-3">
+          <p className="m-0 text-[0.8rem] text-mute">
+            * نصوص الخدمات قابلة للتعديل، وتُستكمل بمجالات الممارسة المعتمدة لدى
+            المكتب.
+          </p>
+          {!detailMode && (
+            <Link
+              href="/services"
+              className="text-[0.9rem] font-medium text-gold-d transition-colors hover:text-gold"
+            >
+              عرض كافة الخدمات القانونية ←
+            </Link>
+          )}
+        </div>
       </div>
     </section>
   );

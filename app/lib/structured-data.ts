@@ -1,7 +1,12 @@
 import {
+  ABOUT_CONTENT,
+  ADDITIONAL_SERVICES,
   CONTACT_INFO,
+  CORPORATE_LEGAL_TASKS,
   PACKAGES,
   SERVICES,
+  SPECIALIZED_SERVICES,
+  TEAM_MEMBERS,
   type FaqItem,
   type PackageItem,
   type ServiceItem,
@@ -51,8 +56,9 @@ export function buildOrganizationNode() {
     "@id": ORG_ID,
     name: SITE_NAME,
     alternateName: SITE_ALTERNATE_NAME,
+    foundingDate: ABOUT_CONTENT.foundedYear,
     description:
-      "نقدم حلولاً قانونية متخصصة، ونرافق عملاءنا بخبرة ومهنية في مختلف المجالات القانونية وفق الأنظمة المعمول بها في المملكة العربية السعودية.",
+      "تأسس مكتب مشاري الثبيتي للمحاماة والاستشارات القانونية في عام 2019 في مدينة جدة، ويقدم خدمات قانونية متكاملة عبر مقره الرئيسي في جدة وفرعه في الرياض في كافة أنحاء المملكة العربية السعودية.",
     url: SITE_URL,
     logo: {
       "@type": "ImageObject",
@@ -72,11 +78,13 @@ export function buildOrganizationNode() {
     address: [
       {
         "@type": "PostalAddress",
+        streetAddress: CONTACT_INFO.jeddahAddress,
         addressLocality: "جدة",
         addressCountry: "SA",
       },
       {
         "@type": "PostalAddress",
+        streetAddress: CONTACT_INFO.riyadhAddress,
         addressLocality: "الرياض",
         addressCountry: "SA",
       },
@@ -205,17 +213,40 @@ export function getServicesStructuredData() {
       {
         "@type": "ItemList",
         name: "الخدمات القانونية",
-        itemListElement: SERVICES.map((service, idx) => ({
-          "@type": "ListItem",
-          position: idx + 1,
-          item: {
-            "@type": "Service",
-            name: service.title,
-            description: service.description,
-            url: absoluteUrl(`/services/${service.slug}`),
-            provider: { "@id": ORG_ID },
-          },
-        })),
+        itemListElement: [
+          ...SPECIALIZED_SERVICES.map((service, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            item: {
+              "@type": "Service",
+              name: service.title,
+              description: service.description,
+              provider: { "@id": ORG_ID },
+            },
+          })),
+          ...CORPORATE_LEGAL_TASKS.map((task, idx) => ({
+            "@type": "ListItem",
+            position: SPECIALIZED_SERVICES.length + idx + 1,
+            item: {
+              "@type": "Service",
+              name: task,
+              provider: { "@id": ORG_ID },
+            },
+          })),
+          ...ADDITIONAL_SERVICES.map((item, idx) => ({
+            "@type": "ListItem",
+            position:
+              SPECIALIZED_SERVICES.length +
+              CORPORATE_LEGAL_TASKS.length +
+              idx +
+              1,
+            item: {
+              "@type": "Service",
+              name: item.title,
+              provider: { "@id": ORG_ID },
+            },
+          })),
+        ],
       },
       buildBreadcrumbList([
         { name: "الرئيسية", path: "/" },
@@ -336,6 +367,45 @@ export function getContactStructuredData(faqs: FaqItem[]) {
       buildBreadcrumbList([
         { name: "الرئيسية", path: "/" },
         { name: "تواصل معنا", path: "/contact" },
+      ]),
+    ],
+  };
+}
+
+export function getTeamStructuredData() {
+  const url = absoluteUrl("/team");
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationNode(),
+      buildLawyerNode(),
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: `فريق العمل | ${SITE_NAME}`,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": ORG_ID },
+        inLanguage: "ar-SA",
+      },
+      {
+        "@type": "ItemList",
+        name: "فريق العمل",
+        itemListElement: TEAM_MEMBERS.map((member, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          item: {
+            "@type": "Person",
+            name: member.name,
+            jobTitle: member.role,
+            ...(member.bio ? { description: member.bio } : {}),
+            worksFor: { "@id": ORG_ID },
+          },
+        })),
+      },
+      buildBreadcrumbList([
+        { name: "الرئيسية", path: "/" },
+        { name: "فريق العمل", path: "/team" },
       ]),
     ],
   };

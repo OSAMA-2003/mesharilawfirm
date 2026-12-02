@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { LUXURY_EASE } from "@/app/components/MotionPrimitives";
-import { NAV_LINKS } from "@/app/data/lawFirm";
+import { CONTACT_INFO, NAV_LINKS } from "@/app/data/lawFirm";
 
 const MotionLink = motion.create(Link);
 
@@ -38,38 +38,39 @@ export function Header() {
           : ""
       }`}
     >
-      <div className="mx-auto flex h-[76px] w-[min(1160px,calc(100%-40px))] items-center justify-between">
+      <div className="mx-auto flex h-[76px] w-[min(1160px,calc(100%-40px))] items-center justify-between gap-4">
         <Link
           href="/"
-          aria-label="مشاري الثبيتي"
-          className="group flex items-center gap-3 text-white"
+          aria-label={CONTACT_INFO.firmNameAr}
+          className="group flex min-w-0 items-center gap-3 text-white"
         >
           <motion.div
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.25, ease: LUXURY_EASE }}
+            className="flex-none"
           >
             <Image
               src="/logo.png"
-              alt="شعار مشاري الثبيتي"
+              alt={`شعار ${CONTACT_INFO.firmNameAr}`}
               width={46}
               height={46}
               className="h-[46px] w-[46px] object-contain"
               priority
             />
           </motion.div>
-          <span>
+          <span className="min-w-0">
             <b className="block text-[0.98rem] font-bold leading-[1.3] transition-colors group-hover:text-gold-l">
               مشاري الثبيتي
             </b>
-            <small className="block font-inter text-[0.7rem] font-normal tracking-[0.04em] text-gold-l">
-              LAW FIRM &amp; LEGAL CONSULTATIONS
+            <small className="block truncate font-inter text-[0.58rem] font-normal tracking-[0.02em] text-gold-l max-[480px]:max-w-[180px]">
+              {CONTACT_INFO.firmNameEn}
             </small>
           </span>
         </Link>
 
         <nav
           aria-label="التنقل الرئيسي"
-          className="flex items-center gap-[30px] max-[860px]:hidden"
+          className="flex items-center gap-5 min-[1080px]:gap-[26px] max-[960px]:hidden"
         >
           {NAV_LINKS.map((link) => {
             const active = isActive(link.href);
@@ -78,7 +79,7 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`group relative py-1 text-[0.95rem] transition-colors duration-200 hover:text-gold-l ${
+                className={`group relative whitespace-nowrap py-1 text-[0.92rem] transition-colors duration-200 hover:text-gold-l ${
                   active ? "text-gold-l" : "text-[#ecebe2]"
                 }`}
               >
@@ -99,7 +100,7 @@ export function Header() {
             whileHover={{ y: -1 }}
             whileTap={{ scale: 0.98 }}
             transition={{ duration: 0.2, ease: LUXURY_EASE }}
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-gold bg-gold px-5 py-[9px] text-[0.95rem] font-medium text-white transition-colors duration-250 hover:border-gold-d hover:bg-gold-d"
+            className="inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[2px] border border-gold bg-gold px-4 py-[9px] text-[0.92rem] font-medium text-white transition-colors duration-250 hover:border-gold-d hover:bg-gold-d"
           >
             طلب استشارة قانونية
           </MotionLink>
@@ -110,7 +111,7 @@ export function Header() {
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-label="القائمة"
           aria-expanded={menuOpen}
-          className="hidden cursor-pointer border-0 bg-transparent p-2 text-white max-[860px]:block"
+          className="hidden flex-none cursor-pointer border-0 bg-transparent p-2 text-white max-[960px]:block"
         >
           <svg
             width="26"
@@ -138,7 +139,7 @@ export function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: LUXURY_EASE }}
-            className="hidden overflow-hidden border-b border-gold bg-char px-5 max-[860px]:block"
+            className="hidden overflow-hidden border-b border-gold bg-char px-5 max-[960px]:block"
           >
             <div className="flex flex-col items-stretch pt-2 pb-[22px]">
               {NAV_LINKS.map((link, index) => {

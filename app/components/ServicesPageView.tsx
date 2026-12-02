@@ -8,43 +8,60 @@ import { Icon } from "@/app/components/Icons";
 import {
   LUXURY_EASE,
   RevealBlock,
+  RevealGrid,
+  RevealItem,
   SectionHeadingReveal,
 } from "@/app/components/MotionPrimitives";
-import { PACKAGES, SERVICES } from "@/app/data/lawFirm";
+import {
+  ADDITIONAL_SERVICES,
+  CORPORATE_LEGAL_TASKS,
+  PACKAGES,
+  SPECIALIZED_SERVICES,
+} from "@/app/data/lawFirm";
 
 const MotionLink = motion.create(Link);
 
-const FILTER_TABS = ["الكل", ...SERVICES.map((svc) => svc.title)] as const;
+type CategoryFilter = "all" | "specialized" | "corporate" | "additional";
+
+const FILTER_TABS: { id: CategoryFilter; label: string }[] = [
+  { id: "all", label: "الكل" },
+  { id: "specialized", label: "الخدمات القانونية" },
+  { id: "corporate", label: "المهام القانونية للشركات والمؤسسات" },
+  { id: "additional", label: "خدمات إضافية" },
+];
 
 export function ServicesPageView() {
   const { setSelectedService } = useConsultation();
-  const [selectedFilter, setSelectedFilter] = useState<string>("الكل");
+  const [selectedCategory, setSelectedCategory] =
+    useState<CategoryFilter>("all");
 
-  const filteredServices =
-    selectedFilter === "الكل"
-      ? SERVICES
-      : SERVICES.filter((svc) => svc.title === selectedFilter);
+  const showSpecialized =
+    selectedCategory === "all" || selectedCategory === "specialized";
+  const showCorporate =
+    selectedCategory === "all" || selectedCategory === "corporate";
+  const showAdditional =
+    selectedCategory === "all" || selectedCategory === "additional";
 
   return (
     <>
-      <section className="py-20 max-[860px]:py-14">
+      {/* Category Filter Bar */}
+      <section className="pt-14 pb-4">
         <div className="mx-auto w-[min(1160px,calc(100%-40px))]">
-          {/* Service-type interactive filter bar */}
-          <RevealBlock className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#e8e6d4] pb-6">
+          <RevealBlock className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e8e6d4] pb-6">
             <div
               className="flex flex-wrap gap-2"
               role="tablist"
-              aria-label="تصفية حسب نوع الخدمة"
+              aria-label="تصفية حسب القسم"
             >
               {FILTER_TABS.map((tab) => {
-                const active = selectedFilter === tab;
+                const active = selectedCategory === tab.id;
                 return (
                   <button
-                    key={tab}
+                    key={tab.id}
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    onClick={() => setSelectedFilter(tab)}
+                    onClick={() => setSelectedCategory(tab.id)}
                     className={`relative cursor-pointer rounded-[2px] border px-4 py-2 text-[0.92rem] font-medium transition-colors duration-200 ${
                       active
                         ? "border-gold text-white"
@@ -53,176 +70,180 @@ export function ServicesPageView() {
                   >
                     {active && (
                       <motion.span
-                        layoutId="service-filter-pill"
+                        layoutId="service-category-pill"
                         transition={{ duration: 0.3, ease: LUXURY_EASE }}
                         className="absolute inset-0 -z-0 bg-gold"
                       />
                     )}
-                    <span className="relative z-10">{tab}</span>
+                    <span className="relative z-10">{tab.label}</span>
                   </button>
                 );
               })}
             </div>
-            <span className="text-[0.88rem] text-mute">
-              عرض {filteredServices.length} من {SERVICES.length} خدمات
-            </span>
           </RevealBlock>
+        </div>
+      </section>
 
-          {/* Detailed 2-column Service Cards with Package Deliverables Preview */}
-          <motion.div
-            layout
-            className="grid grid-cols-2 gap-6 max-[860px]:grid-cols-1"
+      <AnimatePresence mode="sync">
+        {/* 1. Core Legal Services (10 items) */}
+        {showSpecialized && (
+          <motion.section
+            key="specialized-section"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35, ease: LUXURY_EASE }}
+            className="pt-10 pb-20 max-[860px]:pb-14"
           >
-            <AnimatePresence mode="popLayout">
-              {filteredServices.map((service) => {
-                const serviceIndex =
-                  SERVICES.findIndex((s) => s.slug === service.slug) + 1;
-                const pkg =
-                  PACKAGES.find((p) => p.name === service.packageName) ??
-                  PACKAGES[0];
+            <div className="mx-auto w-[min(1160px,calc(100%-40px))]">
+              <SectionHeadingReveal
+                title="الخدمات القانونية المتخصصة"
+                lead="حلول قانونية متكاملة تغطي التقاضي والاستشارات والشركات والعقود والتحصيل والعقارات والموارد البشرية."
+                className="mb-10"
+              />
 
-                return (
-                  <motion.article
-                    key={service.slug}
-                    layout
-                    initial={{ opacity: 0, y: 20, scale: 0.985 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.97 }}
-                    transition={{ duration: 0.4, ease: LUXURY_EASE }}
-                    whileHover={{ y: -4 }}
-                    className="group relative flex flex-col border border-[#e8e6d4] bg-white p-8 transition-colors duration-300 hover:border-gold hover:shadow-[0_16px_36px_-20px_rgba(45,45,45,0.18)] max-[600px]:p-6"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 top-0 h-[2px] origin-right scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100"
-                    />
+              <div className="grid grid-cols-2 gap-6 max-[860px]:grid-cols-1">
+                {SPECIALIZED_SERVICES.map((service, index) => {
+                  const pkg =
+                    PACKAGES.find((p) => p.name === service.packageName) ??
+                    PACKAGES[0];
 
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="flex items-center gap-4">
-                        <div className="grid h-14 w-14 flex-none place-items-center border border-gold/40 bg-ivory">
-                          <Icon
-                            name={service.icon}
-                            className="h-8 w-8 text-gold-d transition-transform duration-300 group-hover:scale-105"
-                          />
+                  return (
+                    <motion.article
+                      key={service.title}
+                      initial={{ opacity: 0, y: 18 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.1 }}
+                      transition={{
+                        duration: 0.45,
+                        delay: (index % 4) * 0.05,
+                        ease: LUXURY_EASE,
+                      }}
+                      whileHover={{ y: -4 }}
+                      className="group relative flex flex-col border border-[#e8e6d4] bg-white p-8 transition-colors duration-300 hover:border-gold hover:shadow-[0_16px_36px_-20px_rgba(45,45,45,0.18)] max-[600px]:p-6"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 top-0 h-[2px] origin-right scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100"
+                      />
+
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex items-center gap-4">
+                          <div className="grid h-14 w-14 flex-none place-items-center border border-gold/40 bg-ivory">
+                            <Icon
+                              name={service.icon}
+                              className="h-8 w-8 text-gold-d transition-transform duration-300 group-hover:scale-105"
+                            />
+                          </div>
+                          <div>
+                            <span className="block font-inter text-[0.78rem] font-medium text-gold-d">
+                              {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <h2 className="m-0 text-[1.22rem] font-semibold leading-[1.35] text-ink">
+                              {service.title}
+                            </h2>
+                          </div>
                         </div>
-                        <div>
-                          <span className="block font-inter text-[0.78rem] font-medium text-gold-d">
-                            0{serviceIndex}
-                          </span>
-                          <h2 className="m-0 text-[1.3rem] font-semibold leading-[1.3] text-ink">
-                            {service.title}
-                          </h2>
-                        </div>
+
+                        <span className="flex-none border border-gold/40 bg-ivory2 px-3 py-1 text-[0.78rem] font-medium text-gold-d">
+                          {pkg.name}
+                        </span>
                       </div>
 
-                      <span className="border border-gold/40 bg-ivory2 px-3 py-1 text-[0.8rem] font-medium text-gold-d">
-                        {pkg.name}
+                      <p className="mt-4 mb-6 text-[0.97rem] leading-[1.8] text-mute">
+                        {service.description}
+                      </p>
+
+                      <div className="mt-auto flex flex-wrap gap-3 border-t border-[#e8e6d4] pt-5">
+                        <Link
+                          href="/legal-packages"
+                          className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-gold bg-gold px-4 py-[11px] text-[0.92rem] font-medium text-white transition-colors duration-250 hover:border-gold-d hover:bg-gold-d"
+                        >
+                          عرض تفاصيل الباقة ←
+                        </Link>
+                        <MotionLink
+                          href="/contact"
+                          whileTap={{ scale: 0.98 }}
+                          onClick={() => setSelectedService(pkg.name)}
+                          className="inline-flex cursor-pointer items-center justify-center rounded-[2px] border border-gold bg-transparent px-4 py-[11px] text-[0.92rem] font-medium text-gold-d transition-colors duration-250 hover:bg-gold hover:text-white"
+                        >
+                          طلب الخدمة
+                        </MotionLink>
+                      </div>
+                    </motion.article>
+                  );
+                })}
+              </div>
+            </div>
+          </motion.section>
+        )}
+
+        {/* 2. Corporate & Institutional Legal Tasks (6 items) */}
+        {showCorporate && (
+          <motion.section
+            key="corporate-section"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35, ease: LUXURY_EASE }}
+            className="bg-ivory2 py-20 max-[860px]:py-14"
+          >
+            <div className="mx-auto w-[min(1160px,calc(100%-40px))]">
+              <SectionHeadingReveal
+                title="المهام القانونية الخاصة بالشركات والمؤسسات"
+                lead="مهام مؤسسية تضمن سلامة الحوكمة والامتثال وإدارة المخاطر القانونية."
+              />
+
+              <RevealGrid className="grid grid-cols-3 gap-5 max-[1020px]:grid-cols-2 max-[600px]:grid-cols-1">
+                {CORPORATE_LEGAL_TASKS.map((task, idx) => (
+                  <RevealItem key={task} hoverLift>
+                    <div className="flex h-full items-start gap-4 border border-[#e8e6d4] bg-white p-6 transition-colors duration-300 hover:border-gold">
+                      <span className="grid h-10 w-10 flex-none place-items-center border border-gold/40 bg-ivory font-inter text-[0.88rem] font-medium text-gold-d">
+                        0{idx + 1}
                       </span>
+                      <h3 className="m-0 pt-1.5 text-[1.04rem] font-semibold leading-[1.55] text-ink">
+                        {task}
+                      </h3>
                     </div>
+                  </RevealItem>
+                ))}
+              </RevealGrid>
+            </div>
+          </motion.section>
+        )}
 
-                    <p className="mt-4 mb-5 text-[0.98rem] text-mute">
-                      {service.description}
-                    </p>
+        {/* 3. Additional Services (4 items) */}
+        {showAdditional && (
+          <motion.section
+            key="additional-section"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35, ease: LUXURY_EASE }}
+            className="py-20 max-[860px]:py-14"
+          >
+            <div className="mx-auto w-[min(1160px,calc(100%-40px))]">
+              <SectionHeadingReveal title="خدمات إضافية" />
 
-                    <div className="mb-6 border-t border-line pt-4">
-                      <span className="mb-2.5 block text-[0.84rem] font-semibold text-gold-d">
-                        تشمل الباقة المرتبطة ({pkg.name}):
-                      </span>
-                      <ul className="m-0 grid list-none gap-2 p-0 text-[0.9rem] text-ink/90">
-                        {pkg.items.slice(0, 3).map((item) => (
-                          <li
-                            key={item}
-                            className="relative ps-5 before:absolute before:start-0 before:top-[0.75em] before:h-px before:w-[9px] before:bg-gold before:content-['']"
-                          >
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
+              <RevealGrid className="grid grid-cols-4 gap-5 max-[1020px]:grid-cols-2 max-[600px]:grid-cols-1">
+                {ADDITIONAL_SERVICES.map((item) => (
+                  <RevealItem key={item.title} hoverLift>
+                    <div className="flex h-full flex-col gap-4 border border-[#e8e6d4] bg-white p-6 transition-colors duration-300 hover:border-gold">
+                      <Icon
+                        name={item.icon}
+                        className="h-10 w-10 text-gold-d"
+                      />
+                      <h3 className="m-0 text-[1.05rem] font-semibold leading-[1.55] text-ink">
+                        {item.title}
+                      </h3>
                     </div>
-
-                    <div className="mt-auto flex flex-wrap gap-3 border-t border-[#e8e6d4] pt-5">
-                      <Link
-                        href="/legal-packages"
-                        className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-gold bg-gold px-4 py-[11px] text-[0.92rem] font-medium text-white transition-colors duration-250 hover:border-gold-d hover:bg-gold-d"
-                      >
-                        عرض تفاصيل الباقة ←
-                      </Link>
-                      <MotionLink
-                        href="/contact"
-                        whileTap={{ scale: 0.98 }}
-                        onClick={() => setSelectedService(pkg.name)}
-                        className="inline-flex cursor-pointer items-center justify-center rounded-[2px] border border-gold bg-transparent px-4 py-[11px] text-[0.92rem] font-medium text-gold-d transition-colors duration-250 hover:bg-gold hover:text-white"
-                      >
-                        طلب الباقة
-                      </MotionLink>
-                    </div>
-                  </motion.article>
-                );
-              })}
-            </AnimatePresence>
-          </motion.div>
-
-          <p className="mt-6 mb-0 text-[0.82rem] text-mute">
-            * نصوص الخدمات قابلة للتعديل، وتُستكمل بمجالات الممارسة المعتمدة
-            لدى المكتب.
-          </p>
-        </div>
-      </section>
-
-      {/* Service-to-Package Quick Reference */}
-      <section className="bg-ivory2 py-20 max-[860px]:py-14">
-        <div className="mx-auto w-[min(1160px,calc(100%-40px))]">
-          <SectionHeadingReveal
-            title="الباقات القانونية"
-            lead="أربع باقات مرتبة بحسب مرحلة احتياجك، من الرأي القانوني حتى التمثيل الكامل."
-          />
-
-          <div className="grid grid-cols-4 gap-5 max-[1020px]:grid-cols-2 max-[600px]:grid-cols-1">
-            {PACKAGES.map((pkg) => {
-              const linkedServices = SERVICES.filter(
-                (s) => s.packageName === pkg.name
-              );
-              return (
-                <div
-                  key={pkg.name}
-                  className="flex flex-col border border-[#e8e6d4] bg-white p-6"
-                >
-                  <Icon name={pkg.icon} className="h-9 w-9 text-gold-d" />
-                  <h3 className="mt-4 mb-1.5 text-[1.15rem] font-semibold">
-                    {pkg.name}
-                  </h3>
-                  <p className="m-0 text-[0.88rem] text-mute">
-                    {pkg.description}
-                  </p>
-                  <div className="mt-4 border-t border-line pt-3">
-                    <span className="mb-2 block text-[0.78rem] font-semibold text-gold-d">
-                      الخدمات المرتبطة:
-                    </span>
-                    <ul className="m-0 grid list-none gap-1.5 p-0 text-[0.88rem]">
-                      {linkedServices.map((s) => (
-                        <li key={s.slug}>
-                          <Link
-                            href={`/services/${s.slug}`}
-                            className="text-ink transition-colors hover:text-gold-d"
-                          >
-                            • {s.title}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <Link
-                    href="/legal-packages"
-                    className="mt-auto pt-5 text-[0.88rem] font-medium text-gold-d transition-colors hover:text-gold"
-                  >
-                    تفاصيل الباقة ←
-                  </Link>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+                  </RevealItem>
+                ))}
+              </RevealGrid>
+            </div>
+          </motion.section>
+        )}
+      </AnimatePresence>
     </>
   );
 }

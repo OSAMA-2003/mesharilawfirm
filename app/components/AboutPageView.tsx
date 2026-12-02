@@ -12,7 +12,7 @@ import {
   SectionHeadingReveal,
   VIEWPORT_ONCE,
 } from "@/app/components/MotionPrimitives";
-import { STEPS, VALUES } from "@/app/data/lawFirm";
+import { ABOUT_CONTENT, STEPS, VALUES } from "@/app/data/lawFirm";
 
 const MotionLink = motion.create(Link);
 
@@ -27,7 +27,7 @@ export function AboutPageView() {
             <div className="relative aspect-[4/5] w-full overflow-hidden border border-gold/40 bg-char">
               <Image
                 src="/about.png"
-                alt="المحامي والمستشار القانوني مشاري عبدالرحمن مطر الثبيتي"
+                alt={`المحامي والمستشار القانوني ${ABOUT_CONTENT.founder.name}`}
                 fill
                 priority
                 sizes="(max-width: 860px) 100vw, 440px"
@@ -39,28 +39,36 @@ export function AboutPageView() {
               />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white">
                 <span className="block text-[0.78rem] text-gold-l">
-                  المحامي والمستشار القانوني
+                  {ABOUT_CONTENT.founder.role}
                 </span>
                 <b className="mt-0.5 block text-[1.12rem] font-semibold">
-                  مشاري عبدالرحمن مطر الثبيتي
+                  {ABOUT_CONTENT.founder.name}
                 </b>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 border-x border-b border-[#e8e6d4] bg-white">
-              <div className="border-e border-[#e8e6d4] p-5">
-                <span className="block text-[0.78rem] text-mute">
+            <div className="grid grid-cols-3 border-x border-b border-[#e8e6d4] bg-white">
+              <div className="border-e border-[#e8e6d4] p-4">
+                <span className="block text-[0.75rem] text-mute">
                   رقم الترخيص
                 </span>
-                <b className="mt-1 inline-block font-inter text-[1.15rem] font-semibold text-gold-d [direction:ltr] [unicode-bidi:embed]">
-                  40178
+                <b className="mt-1 inline-block font-inter text-[1.08rem] font-semibold text-gold-d [direction:ltr] [unicode-bidi:embed]">
+                  {ABOUT_CONTENT.founder.license}
                 </b>
               </div>
-              <div className="p-5">
-                <span className="block text-[0.78rem] text-mute">
-                  مناطق العمل
+              <div className="border-e border-[#e8e6d4] p-4">
+                <span className="block text-[0.75rem] text-mute">
+                  سنوات الخبرة
                 </span>
-                <b className="mt-1 block text-[0.98rem] font-semibold text-ink">
+                <b className="mt-1 block text-[0.92rem] font-semibold text-ink">
+                  +10 سنوات
+                </b>
+              </div>
+              <div className="p-4">
+                <span className="block text-[0.75rem] text-mute">
+                  الفروع
+                </span>
+                <b className="mt-1 block text-[0.92rem] font-semibold text-ink">
                   جدة - الرياض
                 </b>
               </div>
@@ -82,29 +90,22 @@ export function AboutPageView() {
             />
 
             <RevealBlock delay={0.08} className="space-y-5">
-              <p className="m-0 text-[1.08rem] font-medium leading-[1.9] text-ink">
-                نؤمن بأن العمل القانوني لا يقتصر على تقديم الحلول، بل يبدأ بفهم
-                احتياجات العميل، ودراسة تفاصيل موقفه بعناية، والعمل على اتخاذ
-                الإجراءات القانونية المناسبة وفق الأنظمة المعمول بها في المملكة
-                العربية السعودية.
-              </p>
+              {ABOUT_CONTENT.paragraphs.map((paragraph, idx) => (
+                <p
+                  key={paragraph}
+                  className={
+                    idx === 0
+                      ? "m-0 text-[1.06rem] font-medium leading-[1.9] text-ink"
+                      : "m-0 text-mute"
+                  }
+                >
+                  {paragraph}
+                </p>
+              ))}
 
               <div className="border-s-[3px] border-gold bg-ivory2 px-5 py-4 text-[1.05rem] font-semibold text-gold-d">
                 الوضوح في المشورة، والاحترافية في الإجراء، والالتزام في التعامل.
               </div>
-
-              <p className="m-0 text-mute">
-                يقدم الأستاذ مشاري الثبيتي خدمات المحاماة والاستشارات
-                القانونية، من خلال نهج قائم على المهنية، والوضوح، والاهتمام
-                بالتفاصيل، مع الحرص على بناء علاقة قائمة على الثقة، وحفظ حقوق
-                العملاء، ومتابعة شؤونهم القانونية بما يتطلبه كل موقف.
-              </p>
-
-              <p className="m-0 text-mute">
-                نسعى إلى تقديم خدمات قانونية مدروسة تساعد عملاءنا على فهم
-                مراكزهم القانونية، واتخاذ قرارات أكثر وضوحًا، والتعامل مع مختلف
-                الإجراءات بثقة واطمئنان.
-              </p>
             </RevealBlock>
 
             <RevealBlock delay={0.16} className="mt-8 flex flex-wrap gap-3">
@@ -118,21 +119,67 @@ export function AboutPageView() {
                 تواصل مع المكتب
               </MotionLink>
               <MotionLink
-                href="/services"
+                href="/team"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.2, ease: LUXURY_EASE }}
                 className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-gold bg-transparent px-[26px] py-[13px] text-base font-medium text-gold-d transition-colors duration-250 hover:bg-gold hover:text-white max-[600px]:flex-1"
               >
-                الخدمات القانونية
+                فريق العمل
               </MotionLink>
             </RevealBlock>
           </div>
         </div>
       </section>
 
-      {/* Core Values Grid (2x2 detailed cards) */}
+      {/* Founder Profile + Mission Section */}
       <section className="bg-ivory2 py-20 max-[860px]:py-14">
+        <div className="mx-auto grid w-[min(1160px,calc(100%-40px))] grid-cols-12 gap-8 max-[860px]:grid-cols-1">
+          {/* Founder Bio Card */}
+          <RevealBlock className="col-span-5 max-[860px]:col-span-1">
+            <div className="flex h-full flex-col border border-gold/40 bg-char p-8 text-white">
+              <span className="inline-block w-fit border border-gold/45 bg-char2 px-3 py-1 text-[0.78rem] text-gold-l">
+                {ABOUT_CONTENT.founder.experience}
+              </span>
+              <h2 className="mt-5 mb-1.5 text-[1.45rem] font-semibold leading-[1.35] text-white">
+                المحامي {ABOUT_CONTENT.founder.name}
+              </h2>
+              <p className="mt-0 mb-5 text-[0.9rem] text-gold-l">
+                {ABOUT_CONTENT.founder.role}
+              </p>
+              <p className="m-0 text-[0.96rem] leading-[1.85] text-[#ecebe2]">
+                {ABOUT_CONTENT.founder.bio}
+              </p>
+              <div className="mt-auto border-t border-gold/25 pt-5 text-[0.86rem] text-[#c8c8c2]">
+                رقم الترخيص:{" "}
+                <b className="font-inter font-medium text-gold-l [direction:ltr] [unicode-bidi:embed]">
+                  {ABOUT_CONTENT.founder.license}
+                </b>
+              </div>
+            </div>
+          </RevealBlock>
+
+          {/* Our Mission */}
+          <RevealBlock delay={0.08} className="col-span-7 max-[860px]:col-span-1">
+            <div className="h-full border border-[#e8e6d4] bg-white p-8 max-[600px]:p-6">
+              <SectionHeadingReveal title="رسالتنا" className="mb-6" />
+              <div className="space-y-4">
+                {ABOUT_CONTENT.mission.map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="m-0 text-[0.97rem] leading-[1.85] text-mute"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </RevealBlock>
+        </div>
+      </section>
+
+      {/* Core Values Grid (2x2 detailed cards) */}
+      <section className="py-20 max-[860px]:py-14">
         <div className="mx-auto w-[min(1160px,calc(100%-40px))]">
           <SectionHeadingReveal
             title="لماذا نحن"

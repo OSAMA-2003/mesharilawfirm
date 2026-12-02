@@ -19,7 +19,7 @@ export function Footer() {
         transition={{ duration: 0.7, ease: LUXURY_EASE }}
         className="mx-auto w-[min(1160px,calc(100%-40px))]"
       >
-        <div className="grid grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-9 max-[1020px]:grid-cols-2 max-[600px]:grid-cols-1">
+        <div className="grid grid-cols-[1.5fr_1fr_1fr_1.3fr] gap-9 max-[1020px]:grid-cols-2 max-[600px]:grid-cols-1">
           <div>
             <Link
               href="/"
@@ -27,18 +27,36 @@ export function Footer() {
             >
               <Image
                 src="/logo.png"
-                alt="شعار مشاري الثبيتي للمحاماة والاستشارات القانونية"
+                alt={`شعار ${CONTACT_INFO.firmNameAr}`}
                 width={46}
                 height={46}
-                className="h-[46px] w-[46px] object-contain"
+                className="h-[46px] w-[46px] flex-none object-contain"
               />
-              <b className="block text-[0.98rem] font-bold leading-[1.3]">
-                مشاري الثبيتي
-                <br />
-                للمحاماة والاستشارات القانونية
-              </b>
+              <div>
+                <b className="block text-[0.98rem] font-bold leading-[1.3]">
+                  مشاري الثبيتي
+                  <br />
+                  للمحاماة والاستشارات القانونية
+                </b>
+                <small className="mt-1 block font-inter text-[0.62rem] font-normal tracking-[0.02em] text-gold-l">
+                  {CONTACT_INFO.firmNameEn}
+                </small>
+              </div>
             </Link>
-            <p className="m-0">جدة - الرياض، المملكة العربية السعودية</p>
+            <div className="space-y-1.5 text-[0.84rem] leading-[1.7] text-[#c8c8c2]">
+              <p className="m-0">
+                <strong className="font-medium text-white">
+                  {CONTACT_INFO.jeddahTitle}:
+                </strong>{" "}
+                {CONTACT_INFO.jeddahAddress}
+              </p>
+              <p className="m-0">
+                <strong className="font-medium text-white">
+                  {CONTACT_INFO.riyadhTitle}:
+                </strong>{" "}
+                {CONTACT_INFO.riyadhAddress}
+              </p>
+            </div>
           </div>
 
           <div>
@@ -65,6 +83,14 @@ export function Footer() {
                   className="transition-colors hover:text-gold-l"
                 >
                   الخدمات القانونية
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/team"
+                  className="transition-colors hover:text-gold-l"
+                >
+                  فريق العمل
                 </Link>
               </li>
               <li>
@@ -133,8 +159,7 @@ export function Footer() {
 
         <div className="mt-11 flex flex-wrap justify-between gap-3 border-t border-[rgba(162,143,66,0.25)] pt-5 text-[0.82rem]">
           <span>
-            © 2026 مشاري الثبيتي للمحاماة والاستشارات القانونية. جميع الحقوق
-            محفوظة.
+            © 2026 {CONTACT_INFO.firmNameAr}. جميع الحقوق محفوظة.
           </span>
         </div>
       </motion.div>

@@ -247,8 +247,15 @@ export function ContactSection({ hideHeading = false }: ContactSectionProps) {
               referrerPolicy="strict-origin-when-cross-origin"
               className="block h-[260px] w-full border-0"
             />
-            <div className="flex items-center justify-between gap-[10px] bg-white px-4 py-3">
-              <b className="text-base text-ink">مكتب جدة</b>
+            <div className="flex flex-wrap items-center justify-between gap-[10px] bg-white px-4 py-3">
+              <div>
+                <b className="block text-base text-ink">
+                  {CONTACT_INFO.jeddahTitle}
+                </b>
+                <span className="text-[0.82rem] text-mute">
+                  {CONTACT_INFO.jeddahAddress}
+                </span>
+              </div>
               <a
                 href={CONTACT_INFO.jeddahMapLink}
                 target="_blank"
@@ -260,13 +267,16 @@ export function ContactSection({ hideHeading = false }: ContactSectionProps) {
             </div>
           </div>
 
-          {/* <div className="grid min-h-[120px] place-content-center border border-dashed border-gold bg-ivory2 p-[10px] text-center text-[0.85rem] text-mute">
+          <div className="col-span-full flex flex-wrap items-center justify-between gap-2 border border-gold/50 bg-ivory2 px-4 py-3.5 text-start text-[0.85rem] text-mute">
             <div>
-              <b className="text-base text-ink">مكتب الرياض</b>
-              <br />
-              موقع المكتب على الخريطة (Google Maps)
+              <b className="block text-base text-ink">
+                {CONTACT_INFO.riyadhTitle}
+              </b>
+              <span className="text-[0.88rem] text-mute">
+                {CONTACT_INFO.riyadhAddress}
+              </span>
             </div>
-          </div> */}
+          </div>
         </motion.div>
       </div>
     </section>

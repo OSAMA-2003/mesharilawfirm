@@ -7,7 +7,7 @@ export const SITE_URL = rawSiteUrl.replace(/\/+$/, "");
 
 export const SITE_NAME = "مشاري الثبيتي للمحاماة والاستشارات القانونية";
 export const SITE_ALTERNATE_NAME =
-  "Mshari Al-Thubaiti Law Firm & Legal Consultations";
+  "MISHARY ALTHOBAITY LAW FIRM AND LEGAL CONSULTATIONS";
 
 export const DEFAULT_OG_IMAGE = {
   url: "/og-image.jpg",

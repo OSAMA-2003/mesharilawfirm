@@ -254,10 +254,10 @@ export function ContactPageView() {
             </div>
           </RevealBlock>
 
-          {/* Office Map (last on mobile) */}
+          {/* Office Locations & Map (last on mobile) */}
           <RevealBlock
             delay={0.14}
-            className="min-[861px]:col-start-2 min-[861px]:row-start-2 min-[861px]:self-start"
+            className="space-y-4 min-[861px]:col-start-2 min-[861px]:row-start-2 min-[861px]:self-start"
           >
             <div className="overflow-hidden border border-gold bg-white">
               <iframe
@@ -268,11 +268,13 @@ export function ContactPageView() {
                 referrerPolicy="strict-origin-when-cross-origin"
                 className="block h-[260px] w-full border-0"
               />
-              <div className="flex items-center justify-between gap-[10px] border-t border-[#e8e6d4] bg-white px-4 py-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-[10px] border-t border-[#e8e6d4] bg-white px-4 py-3.5">
                 <div>
-                  <b className="block text-base text-ink">مكتب جدة</b>
-                  <span className="text-[0.8rem] text-mute">
-                    جدة - الرياض، المملكة العربية السعودية
+                  <b className="block text-base text-ink">
+                    {CONTACT_INFO.jeddahTitle}
+                  </b>
+                  <span className="text-[0.82rem] text-mute">
+                    {CONTACT_INFO.jeddahAddress}
                   </span>
                 </div>
                 <a
@@ -284,6 +286,15 @@ export function ContactPageView() {
                   افتح في خرائط جوجل ←
                 </a>
               </div>
+            </div>
+
+            <div className="border border-gold/50 bg-ivory2 px-5 py-4">
+              <b className="block text-base text-ink">
+                {CONTACT_INFO.riyadhTitle}
+              </b>
+              <span className="mt-0.5 block text-[0.9rem] text-mute">
+                {CONTACT_INFO.riyadhAddress}
+              </span>
             </div>
           </RevealBlock>
         </div>
