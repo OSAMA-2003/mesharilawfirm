@@ -57,7 +57,7 @@ export function AboutSection({ contactHref = "#contact" }: AboutSectionProps) {
               className="relative h-full w-full"
             >
               <Image
-                src="/about2.png"
+                src="/about.jpeg"
                 alt="المحامي والمستشار القانوني مشاري عبدالرحمن مطر الثبيتي"
                 fill
                 sizes="(max-width: 860px) 100vw, 560px"

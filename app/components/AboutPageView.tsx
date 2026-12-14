@@ -26,7 +26,7 @@ export function AboutPageView() {
           <RevealBlock className="flex flex-col">
             <div className="relative aspect-[4/5] w-full overflow-hidden border border-gold/40 bg-char">
               <Image
-                src="/about.png"
+                src="/about.jpeg"
                 alt={`المحامي والمستشار القانوني ${ABOUT_CONTENT.founder.name}`}
                 fill
                 priority
