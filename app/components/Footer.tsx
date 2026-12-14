@@ -157,10 +157,26 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-11 flex flex-wrap justify-between gap-3 border-t border-[rgba(162,143,66,0.25)] pt-5 text-[0.82rem]">
+        <div className="  justify-center text-center mt-11 flex flex-wrap items-center md:justify-between gap-4 border-t border-[rgba(162,143,66,0.25)] pt-5 text-[0.82rem]">
           <span>
-            © 2026 {CONTACT_INFO.firmNameAr}. جميع الحقوق محفوظة.
+           @{new Date().getFullYear()} {CONTACT_INFO.firmNameAr}. جميع الحقوق محفوظة.
           </span>
+          <a
+            href="https://osama-ahmd-portfolio.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="تصميم وتطوير - OSAMA Software Developer"
+            className="inline-flex items-center gap-2.5 text-[#c8c8c2] opacity-85 transition-all duration-200 hover:text-gold-l hover:opacity-100"
+          >
+            <span>تصميم وتطوير</span>
+            <Image
+              src="/osama-logo.png"
+              alt="OSAMA Software Developer"
+              width={1387}
+              height={334}
+              className="h-6 w-auto object-contain"
+            />
+          </a>
         </div>
       </motion.div>
     </footer>
